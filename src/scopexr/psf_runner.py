@@ -114,9 +114,9 @@ def run_pipeline_psf():
 
         x, y, r = hough_circle
         print(f"Detected circle via Hough transform: Center=({x}, {y}), Radius={r} px")
-    cropped = utils.crop_square_roi(
-        img, center=(x, y), radius=r, width_factor=width_factor, output_path=out_dir
-    )
+        cropped = utils.crop_square_roi(
+            img, center=(x, y), radius=r, width_factor=width_factor, output_path=out_dir
+        )
 
     cx, cy, radius = circ.estimate_circle(cropped)
     if not circ.is_circle_centered(cropped, cx, cy):
